@@ -1,0 +1,28 @@
+query Input {
+  cart {
+    buyerIdentity {
+      customer {
+        id
+        hasTags(tags: ["wholesale"]) {
+          tag
+          hasTag
+        }
+      }
+    }
+    deliveryGroups {
+      id
+      deliveryOptions {
+        handle
+        title
+        cost {
+          amount
+        }
+      }
+    }
+  }
+  deliveryCustomization {
+    metafield(namespace: "$app:delivery-customization", key: "configuration") {
+      jsonValue
+    }
+  }
+}
